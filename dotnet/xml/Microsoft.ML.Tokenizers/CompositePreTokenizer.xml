@@ -1,0 +1,143 @@
+<Type Name="CompositePreTokenizer" FullName="Microsoft.ML.Tokenizers.CompositePreTokenizer">
+  <TypeSignature Language="C#" Value="public class CompositePreTokenizer : Microsoft.ML.Tokenizers.PreTokenizer" />
+  <TypeSignature Language="ILAsm" Value=".class public auto ansi beforefieldinit CompositePreTokenizer extends Microsoft.ML.Tokenizers.PreTokenizer" />
+  <TypeSignature Language="DocId" Value="T:Microsoft.ML.Tokenizers.CompositePreTokenizer" />
+  <TypeSignature Language="VB.NET" Value="Public Class CompositePreTokenizer&#xA;Inherits PreTokenizer" />
+  <TypeSignature Language="F#" Value="type CompositePreTokenizer = class&#xA;    inherit PreTokenizer" />
+  <AssemblyInfo>
+    <AssemblyName>Microsoft.ML.Tokenizers</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  </AssemblyInfo>
+  <Base>
+    <BaseTypeName>Microsoft.ML.Tokenizers.PreTokenizer</BaseTypeName>
+  </Base>
+  <Interfaces />
+  <Docs>
+    <summary>
+            CompositePreTokenizer is a pre-tokenizer that applies multiple pre-tokenizers in sequence.
+            </summary>
+    <remarks>To be added.</remarks>
+  </Docs>
+  <Members>
+    <Member MemberName=".ctor">
+      <MemberSignature Language="C#" Value="public CompositePreTokenizer (System.Collections.Generic.IReadOnlyList&lt;Microsoft.ML.Tokenizers.PreTokenizer&gt; preTokenizers, System.Collections.Generic.IReadOnlyDictionary&lt;string,int&gt;? specialTokens = default);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig specialname rtspecialname instance void .ctor(class System.Collections.Generic.IReadOnlyList`1&lt;class Microsoft.ML.Tokenizers.PreTokenizer&gt; preTokenizers, class System.Collections.Generic.IReadOnlyDictionary`2&lt;string, int32&gt; specialTokens) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.ML.Tokenizers.CompositePreTokenizer.#ctor(System.Collections.Generic.IReadOnlyList{Microsoft.ML.Tokenizers.PreTokenizer},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32})" />
+      <MemberSignature Language="VB.NET" Value="Public Sub New (preTokenizers As IReadOnlyList(Of PreTokenizer), Optional specialTokens As IReadOnlyDictionary(Of String, Integer) = Nothing)" />
+      <MemberSignature Language="F#" Value="new Microsoft.ML.Tokenizers.CompositePreTokenizer : System.Collections.Generic.IReadOnlyList&lt;Microsoft.ML.Tokenizers.PreTokenizer&gt; * System.Collections.Generic.IReadOnlyDictionary&lt;string, int&gt; -&gt; Microsoft.ML.Tokenizers.CompositePreTokenizer" Usage="new Microsoft.ML.Tokenizers.CompositePreTokenizer (preTokenizers, specialTokens)" />
+      <MemberType>Constructor</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.ML.Tokenizers</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Parameters>
+        <Parameter Name="preTokenizers" Type="System.Collections.Generic.IReadOnlyList&lt;Microsoft.ML.Tokenizers.PreTokenizer&gt;" />
+        <Parameter Name="specialTokens" Type="System.Collections.Generic.IReadOnlyDictionary&lt;System.String,System.Int32&gt;" />
+      </Parameters>
+      <Docs>
+        <param name="preTokenizers">The list of pre-tokenizers to apply.</param>
+        <param name="specialTokens">The special tokens to apply.</param>
+        <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.ML.Tokenizers.CompositePreTokenizer" /> class.
+            </summary>
+        <remarks>
+            The <see cref="T:Microsoft.ML.Tokenizers.CompositePreTokenizer" /> can accept a list of pre-tokenizers with a maximum of 10 items.
+            </remarks>
+        <exception cref="T:System.ArgumentNullException">Thrown when <paramref name="preTokenizers" /> is null.</exception>
+        <exception cref="T:System.ArgumentException">Thrown when <paramref name="preTokenizers" /> contains null elements.</exception>
+      </Docs>
+    </Member>
+    <Member MemberName="PreTokenize">
+      <MemberSignature Language="C#" Value="public override System.Collections.Generic.IEnumerable&lt;(int Offset, int Length)&gt; PreTokenize (ReadOnlySpan&lt;char&gt; text);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance class System.Collections.Generic.IEnumerable`1&lt;valuetype System.ValueTuple`2&lt;int32, int32&gt;&gt; PreTokenize(valuetype System.ReadOnlySpan`1&lt;char&gt; text) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.ML.Tokenizers.CompositePreTokenizer.PreTokenize(System.ReadOnlySpan{System.Char})" />
+      <MemberSignature Language="VB.NET" Value="Public Overrides Function PreTokenize (text As ReadOnlySpan(Of Char)) As IEnumerable(Of ValueTuple(Of Integer, Integer))" />
+      <MemberSignature Language="F#" Value="override this.PreTokenize : ReadOnlySpan&lt;char&gt; -&gt; seq&lt;ValueTuple&lt;int, int&gt;&gt;" Usage="compositePreTokenizer.PreTokenize text" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.ML.Tokenizers</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IEnumerable&lt;System.ValueTuple&lt;System.Int32,System.Int32&gt;&gt;</ReturnType>
+        <Attributes>
+          <Attribute FrameworkAlternate="ml-dotnet">
+            <AttributeName Language="C#">[System.Runtime.CompilerServices.TupleElementNames(new System.String[] { "Offset", "Length" })]</AttributeName>
+            <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.TupleElementNames(new System.String[] { "Offset", "Length" })&gt;]</AttributeName>
+          </Attribute>
+        </Attributes>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="text" Type="System.ReadOnlySpan&lt;System.Char&gt;" />
+      </Parameters>
+      <Docs>
+        <param name="text">The input text span to pre-tokenize.</param>
+        <summary>
+            Pre-tokenizes the input text span using the specified pre-tokenizers.
+            </summary>
+        <returns>The list of pre-tokenized ranges.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PreTokenize">
+      <MemberSignature Language="C#" Value="public override System.Collections.Generic.IEnumerable&lt;(int Offset, int Length)&gt; PreTokenize (string text);" />
+      <MemberSignature Language="ILAsm" Value=".method public hidebysig virtual instance class System.Collections.Generic.IEnumerable`1&lt;valuetype System.ValueTuple`2&lt;int32, int32&gt;&gt; PreTokenize(string text) cil managed" />
+      <MemberSignature Language="DocId" Value="M:Microsoft.ML.Tokenizers.CompositePreTokenizer.PreTokenize(System.String)" />
+      <MemberSignature Language="VB.NET" Value="Public Iterator Overrides Function PreTokenize (text As String) As IEnumerable(Of ValueTuple(Of Integer, Integer))" />
+      <MemberSignature Language="F#" Value="override this.PreTokenize : string -&gt; seq&lt;ValueTuple&lt;int, int&gt;&gt;" Usage="compositePreTokenizer.PreTokenize text" />
+      <MemberType>Method</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.ML.Tokenizers</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <Attributes>
+        <Attribute>
+          <AttributeName Language="C#">[System.Runtime.CompilerServices.IteratorStateMachine(typeof(Microsoft.ML.Tokenizers.CompositePreTokenizer+&lt;PreTokenize&gt;d__5))]</AttributeName>
+          <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.IteratorStateMachine(typeof(Microsoft.ML.Tokenizers.CompositePreTokenizer+&lt;PreTokenize&gt;d__5))&gt;]</AttributeName>
+        </Attribute>
+      </Attributes>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IEnumerable&lt;System.ValueTuple&lt;System.Int32,System.Int32&gt;&gt;</ReturnType>
+        <Attributes>
+          <Attribute FrameworkAlternate="ml-dotnet">
+            <AttributeName Language="C#">[System.Runtime.CompilerServices.TupleElementNames(new System.String[] { "Offset", "Length" })]</AttributeName>
+            <AttributeName Language="F#">[&lt;System.Runtime.CompilerServices.TupleElementNames(new System.String[] { "Offset", "Length" })&gt;]</AttributeName>
+          </Attribute>
+        </Attributes>
+      </ReturnValue>
+      <Parameters>
+        <Parameter Name="text" Type="System.String" />
+      </Parameters>
+      <Docs>
+        <param name="text">The input text to pre-tokenize.</param>
+        <summary>
+            Pre-tokenizes the input text using the specified pre-tokenizers.
+            </summary>
+        <returns>The list of pre-tokenized ranges.</returns>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+    <Member MemberName="PreTokenizers">
+      <MemberSignature Language="C#" Value="public System.Collections.Generic.IReadOnlyList&lt;Microsoft.ML.Tokenizers.PreTokenizer&gt; PreTokenizers { get; }" />
+      <MemberSignature Language="ILAsm" Value=".property instance class System.Collections.Generic.IReadOnlyList`1&lt;class Microsoft.ML.Tokenizers.PreTokenizer&gt; PreTokenizers" />
+      <MemberSignature Language="DocId" Value="P:Microsoft.ML.Tokenizers.CompositePreTokenizer.PreTokenizers" />
+      <MemberSignature Language="VB.NET" Value="Public ReadOnly Property PreTokenizers As IReadOnlyList(Of PreTokenizer)" />
+      <MemberSignature Language="F#" Value="member this.PreTokenizers : System.Collections.Generic.IReadOnlyList&lt;Microsoft.ML.Tokenizers.PreTokenizer&gt;" Usage="Microsoft.ML.Tokenizers.CompositePreTokenizer.PreTokenizers" />
+      <MemberType>Property</MemberType>
+      <AssemblyInfo>
+        <AssemblyName>Microsoft.ML.Tokenizers</AssemblyName>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+      </AssemblyInfo>
+      <ReturnValue>
+        <ReturnType>System.Collections.Generic.IReadOnlyList&lt;Microsoft.ML.Tokenizers.PreTokenizer&gt;</ReturnType>
+      </ReturnValue>
+      <Docs>
+        <summary>
+            Gets the list of pre-tokenizers.
+            </summary>
+        <value>To be added.</value>
+        <remarks>To be added.</remarks>
+      </Docs>
+    </Member>
+  </Members>
+</Type>

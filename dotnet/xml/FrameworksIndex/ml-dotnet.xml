@@ -640,6 +640,7 @@
       <Member Id="M:Microsoft.Data.Analysis.DataFrame.LoadFrom(System.Collections.Generic.IEnumerable{System.Collections.Generic.IList{System.Object}},System.Collections.Generic.IList{System.ValueTuple{System.String,System.Type}})" />
       <Member Id="M:Microsoft.Data.Analysis.DataFrame.LoadFrom(System.Data.Common.DbDataAdapter)" />
       <Member Id="M:Microsoft.Data.Analysis.DataFrame.LoadFrom(System.Data.Common.DbDataReader)" />
+      <Member Id="M:Microsoft.Data.Analysis.DataFrame.Melt(System.Collections.Generic.IEnumerable{System.String},System.Collections.Generic.IEnumerable{System.String},System.String,System.String,System.Boolean)" />
       <Member Id="M:Microsoft.Data.Analysis.DataFrame.Merge(Microsoft.Data.Analysis.DataFrame,System.String[],System.String[],System.String,System.String,Microsoft.Data.Analysis.JoinAlgorithm)" />
       <Member Id="M:Microsoft.Data.Analysis.DataFrame.Merge``1(Microsoft.Data.Analysis.DataFrame,System.String,System.String,System.String,System.String,Microsoft.Data.Analysis.JoinAlgorithm)" />
       <Member Id="M:Microsoft.Data.Analysis.DataFrame.Microsoft#ML#IDataView#GetRowCount" />
@@ -5844,6 +5845,7 @@
     </Type>
     <Type Name="Microsoft.Extensions.ML.PredictionEnginePool`2" Id="T:Microsoft.Extensions.ML.PredictionEnginePool`2">
       <Member Id="M:Microsoft.Extensions.ML.PredictionEnginePool`2.#ctor(System.IServiceProvider,Microsoft.Extensions.Options.IOptions{Microsoft.Extensions.ML.MLOptions},Microsoft.Extensions.Options.IOptionsFactory{Microsoft.Extensions.ML.PredictionEnginePoolOptions{`0,`1}})" />
+      <Member Id="M:Microsoft.Extensions.ML.PredictionEnginePool`2.Dispose" />
       <Member Id="M:Microsoft.Extensions.ML.PredictionEnginePool`2.GetModel" />
       <Member Id="M:Microsoft.Extensions.ML.PredictionEnginePool`2.GetModel(System.String)" />
       <Member Id="M:Microsoft.Extensions.ML.PredictionEnginePool`2.GetPredictionEngine" />
@@ -8238,8 +8240,25 @@
       <Member Id="P:Microsoft.ML.Tokenizers.BertTokenizer.SeparatorTokenId" />
       <Member Id="P:Microsoft.ML.Tokenizers.BertTokenizer.SplitOnSpecialTokens" />
     </Type>
+    <Type Name="Microsoft.ML.Tokenizers.BpeOptions" Id="T:Microsoft.ML.Tokenizers.BpeOptions">
+      <Member Id="M:Microsoft.ML.Tokenizers.BpeOptions.#ctor(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.Int32}})" />
+      <Member Id="M:Microsoft.ML.Tokenizers.BpeOptions.#ctor(System.String,System.String)" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.BeginningOfSentenceToken" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.ByteLevel" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.ContinuingSubwordPrefix" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.EndOfSentenceToken" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.EndOfWordSuffix" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.FuseUnknownTokens" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.Merges" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.Normalizer" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.PreTokenizer" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.SpecialTokens" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.UnknownToken" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeOptions.Vocabulary" />
+    </Type>
     <Type Name="Microsoft.ML.Tokenizers.BpeTokenizer" Id="T:Microsoft.ML.Tokenizers.BpeTokenizer">
       <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.CountTokens(System.String,System.ReadOnlySpan{System.Char},Microsoft.ML.Tokenizers.EncodeSettings)" />
+      <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.Create(Microsoft.ML.Tokenizers.BpeOptions)" />
       <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.Create(System.IO.Stream,System.IO.Stream)" />
       <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.Create(System.IO.Stream,System.IO.Stream,Microsoft.ML.Tokenizers.PreTokenizer,Microsoft.ML.Tokenizers.Normalizer,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32},System.String,System.String,System.String,System.Boolean)" />
       <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.Create(System.String,System.String)" />
@@ -8252,6 +8271,8 @@
       <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.EncodeToIds(System.String,System.ReadOnlySpan{System.Char},Microsoft.ML.Tokenizers.EncodeSettings)" />
       <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.EncodeToTokens(System.String,System.ReadOnlySpan{System.Char},Microsoft.ML.Tokenizers.EncodeSettings)" />
       <Member Id="M:Microsoft.ML.Tokenizers.BpeTokenizer.GetIndexByTokenCount(System.String,System.ReadOnlySpan{System.Char},Microsoft.ML.Tokenizers.EncodeSettings,System.Boolean,System.String@,System.Int32@)" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeTokenizer.BeginningOfSentenceToken" />
+      <Member Id="P:Microsoft.ML.Tokenizers.BpeTokenizer.ByteLevel" />
       <Member Id="P:Microsoft.ML.Tokenizers.BpeTokenizer.ContinuingSubwordPrefix" />
       <Member Id="P:Microsoft.ML.Tokenizers.BpeTokenizer.EndOfWordSuffix" />
       <Member Id="P:Microsoft.ML.Tokenizers.BpeTokenizer.FuseUnknownTokens" />
@@ -8296,6 +8317,12 @@
       <Member Id="P:Microsoft.ML.Tokenizers.CodeGenTokenizer.UnknownToken" />
       <Member Id="P:Microsoft.ML.Tokenizers.CodeGenTokenizer.UnknownTokenId" />
       <Member Id="P:Microsoft.ML.Tokenizers.CodeGenTokenizer.Vocabulary" />
+    </Type>
+    <Type Name="Microsoft.ML.Tokenizers.CompositePreTokenizer" Id="T:Microsoft.ML.Tokenizers.CompositePreTokenizer">
+      <Member Id="M:Microsoft.ML.Tokenizers.CompositePreTokenizer.#ctor(System.Collections.Generic.IReadOnlyList{Microsoft.ML.Tokenizers.PreTokenizer},System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32})" />
+      <Member Id="M:Microsoft.ML.Tokenizers.CompositePreTokenizer.PreTokenize(System.ReadOnlySpan{System.Char})" />
+      <Member Id="M:Microsoft.ML.Tokenizers.CompositePreTokenizer.PreTokenize(System.String)" />
+      <Member Id="P:Microsoft.ML.Tokenizers.CompositePreTokenizer.PreTokenizers" />
     </Type>
     <Type Name="Microsoft.ML.Tokenizers.EncodedToken" Id="T:Microsoft.ML.Tokenizers.EncodedToken">
       <Member Id="M:Microsoft.ML.Tokenizers.EncodedToken.#ctor(System.Int32,System.String,System.Range)" />
@@ -8390,6 +8417,9 @@
       <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.CountTokens(System.String,System.Boolean,System.Boolean,System.Boolean,System.Boolean)" />
       <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.CountTokens(System.String,System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.String@,System.Int32@,System.Int32)" />
       <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.CountTokens(System.String,System.ReadOnlySpan{System.Char},Microsoft.ML.Tokenizers.EncodeSettings)" />
+      <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.Create(System.Collections.Generic.IEnumerable{System.ValueTuple{System.String,System.Single}},System.Int32,System.Boolean,System.Boolean,System.ReadOnlySpan{System.Byte},System.Boolean,System.Boolean,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32})" />
+      <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.Create(System.IO.Stream,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32})" />
+      <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.CreateFromTokenizerJson(System.IO.Stream,System.Boolean,System.Boolean,System.Collections.Generic.IReadOnlyDictionary{System.String,System.Int32})" />
       <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.Decode(System.Collections.Generic.IEnumerable{System.Int32})" />
       <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.Decode(System.Collections.Generic.IEnumerable{System.Int32},System.Boolean)" />
       <Member Id="M:Microsoft.ML.Tokenizers.SentencePieceTokenizer.Decode(System.Collections.Generic.IEnumerable{System.Int32},System.Span{System.Char},System.Boolean,System.Int32@,System.Int32@)" />
@@ -9701,7 +9731,10 @@
     <Type Name="Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4/OptionsBase" Id="T:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase">
       <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.BatchSize" />
       <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.CategoricalSmoothing" />
+      <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.Deterministic" />
       <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.EarlyStoppingRound" />
+      <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.ForceColumnWise" />
+      <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.ForceRowWise" />
       <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.HandleMissingValue" />
       <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.L2CategoricalRegularization" />
       <Member Id="F:Microsoft.ML.Trainers.LightGbm.LightGbmTrainerBase`4.OptionsBase.LearningRate" />
@@ -10463,5 +10496,11 @@
       <Member Id="P:Microsoft.ML.Vision.ImageClassificationTrainer.TrainMetrics.Epoch" />
       <Member Id="P:Microsoft.ML.Vision.ImageClassificationTrainer.TrainMetrics.LearningRate" />
     </Type>
+    <Type Name="Microsoft.ML.Vision.StringTensorFactory" Id="T:Microsoft.ML.Vision.StringTensorFactory">
+      <Member Id="M:Microsoft.ML.Vision.StringTensorFactory.#ctor" />
+      <Member Id="M:Microsoft.ML.Vision.StringTensorFactory.CreateStringTensor(System.Byte[])" />
+      <Member Id="M:Microsoft.ML.Vision.StringTensorFactory.Deallocator(System.IntPtr,System.UIntPtr,System.IntPtr)" />
+    </Type>
+    <Type Name="Microsoft.ML.Vision.StringTensorFactory/TF_Deallocator" Id="T:Microsoft.ML.Vision.StringTensorFactory.TF_Deallocator" />
   </Namespace>
 </Framework>
